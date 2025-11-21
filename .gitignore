@@ -1,0 +1,47 @@
+# Node modules (client + server)
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+dist/
+build/
+client/dist/
+server/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# dotenv / sensitive data
+.env
+.env.local
+.env.*.local
+
+# Vite
+.vite/
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker/data/
+docker/nginx/logs/
+docker/ffmpeg/*.ts
+docker/ffmpeg/*.m3u8
+
+# HLS outputs
+*.ts
+*.m3u8
+
+# Local FFmpeg temp files
+temp/
+cache/

@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: hls_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/hls:/var/www/hls
+    restart: unless-stopped
+
+  ffmpeg:
+    image: jrottenberg/ffmpeg:latest
+    container_name: ffmpeg_hls_worker
+    volumes:
+      - ./nginx/hls:/var/www/hls
+      - ./ffmpeg/start_ffmpegs.sh:/start_ffmpegs.sh
+    entrypoint: ["/bin/bash", "/start_ffmpegs.sh"]
+    depends_on:
+      - nginx
+    restart: unless-stopped
